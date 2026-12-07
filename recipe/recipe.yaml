@@ -17,7 +17,7 @@ source:
     - 0001-fix-lalsimulation-patch-bugs-in-conda-activate-scrip.patch
 
 build:
-  number: 0
+  number: 1
   skip:
     - win
 
@@ -116,8 +116,9 @@ outputs:
         - gsl
         - ${{ pin_subpackage('lalsimulation-data', exact=True) }}
         - liblal >=${{ lal_version }}
-        - libpython
         - python
+        - if: match(python, ">=3.15")
+          then: libpython
       run_constraints:
         - lalsimulation >=2.5.0
         - python-lalsimulation >=2.5.0
